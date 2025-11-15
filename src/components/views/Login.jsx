@@ -1,4 +1,5 @@
 import { Card, Button, Row, Col, Form } from "react-bootstrap";
+import { Link, NavLink } from "react-router";
 
 const Login = () => {
   return (
@@ -8,18 +9,18 @@ const Login = () => {
           <Col>
             <Card.Body>
               <h1 className="text-center mb-4">Iniciar sesion</h1>
-            
+
               <Form >
                 <Form.Group className="mb-3" controlId="formBasicEmail">
                   <Form.Label>Email:</Form.Label>
                   <Form.Control
                     type="email"
                     placeholder="Ej: juanperez@mail.com"
-                    
+
                   />
                   <Form.Text className="text-danger">
-                   mensaje console.error;
-                   </Form.Text>
+                    mensaje console.error;
+                  </Form.Text>
                 </Form.Group>
 
                 <Form.Group className="mb-3" controlId="formBasicPassword">
@@ -27,15 +28,23 @@ const Login = () => {
                   <Form.Control
                     type="password"
                     placeholder="Ingresa una contraseña"
-                    
-                     
+
+
                   />
                   <Form.Text className="text-danger">
-                 mensaje error
+                    mensaje error
                   </Form.Text>
                 </Form.Group>
                 <Button variant="warning" type="submit">
                   Iniciar sesión
+                </Button>
+                <Button
+                  variant="warning"
+                  className="m-3"
+                  as={NavLink}
+                  to="/register"
+                >
+                  Registrarse
                 </Button>
               </Form>
             </Card.Body>
