@@ -8,6 +8,7 @@ const Login = () => {
    const { register, handleSubmit, formState: { errors } } = useForm();
 
    const onSubmit = (data) => {
+ 
       console.log("Datos enviados:", data);
     
 };
@@ -58,7 +59,7 @@ const Login = () => {
                   </Form.Text>
                 </Form.Group>
                 <Button variant="warning" type="submit">
-                    Iniciar sesión
+                    Iniciar Sesión
                 </Button>
                 <Button
                   variant="warning"
