@@ -1,24 +1,41 @@
 import { Card, Button, Row, Col, Form } from "react-bootstrap";
+import { Link, NavLink } from "react-router";
+import { useForm } from "react-hook-form";
+
 
 const Login = () => {
+
+   const { register, handleSubmit, formState: { errors } } = useForm();
+
+   const onSubmit = (data) => {
+      console.log("Datos enviados:", data);
+    
+};
+
   return (
     <>
       <Card className=" shadow p-3 mb-5 bg-body rounded card-login">
         <Row xs={1} md={2}>
           <Col>
             <Card.Body>
-              <h1 className="text-center mb-4">Iniciar sesion</h1>
+              <h1 className="text-center mb-4">Iniciar Sesión</h1>
             
-              <Form >
+              <Form onSubmit={handleSubmit(onSubmit)}>
                 <Form.Group className="mb-3" controlId="formBasicEmail">
                   <Form.Label>Email:</Form.Label>
                   <Form.Control
                     type="email"
                     placeholder="Ej: juanperez@mail.com"
-                    
-                  />
+                    {...register("email", {
+                        required: "El email es obligatorio",
+                        pattern: {
+                        value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                        message: "Formato de email inválido"
+                        }
+                    })}
+                    />
                   <Form.Text className="text-danger">
-                   mensaje console.error;
+                   {errors.email?.message}
                    </Form.Text>
                 </Form.Group>
 
@@ -27,15 +44,29 @@ const Login = () => {
                   <Form.Control
                     type="password"
                     placeholder="Ingresa una contraseña"
-                    
+                    {...register("password", {
+                        required: "La contraseña es obligatoria",
+                        minLength: {
+                        value: 6,
+                        message: "Debe tener al menos 6 caracteres"
+                        }
+                    })}
                      
                   />
                   <Form.Text className="text-danger">
-                 mensaje error
+                    {errors.password?.message}
                   </Form.Text>
                 </Form.Group>
                 <Button variant="warning" type="submit">
-                  Iniciar sesión
+                    Iniciar sesión
+                </Button>
+                <Button
+                  variant="warning"
+                  className="m-3"
+                  as={NavLink}
+                  to="/register"
+                >
+                    Registrarse
                 </Button>
               </Form>
             </Card.Body>
