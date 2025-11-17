@@ -5,15 +5,30 @@ import { useForm } from "react-hook-form";
 
 const Register = () => {
 
+   const users = JSON.parse(localStorage.getItem("users")) || [];
+
    const { register, handleSubmit, formState: { errors } } = useForm();
 
    const onSubmit = (data) => {
-    if (data.password !== data.confirmPassword) {
-      alert("Las contraseñas no coinciden");
-      return;
-    } else {
-      console.log("Datos enviados:", data);
-    }
+      // 1. Validar contraseñas
+      if (data.password !== data.confirmPassword) {
+        alert("Las contraseñas no coinciden");
+        return;
+      }
+
+      // 2. Verificar si el email ya existe
+      const emailExiste = users.some((u) => u.email === data.email);
+
+      if (emailExiste) {
+        alert("El correo ya está registrado");
+        return;
+      }
+
+      // 3. Si no existe, guardar usuario
+      users.push(data);
+      localStorage.setItem("users", JSON.stringify(users));
+
+      alert("Usuario registrado con éxito");
 };
 
   return (
