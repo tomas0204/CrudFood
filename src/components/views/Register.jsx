@@ -18,7 +18,7 @@ const Register = () => {
 
       // 2. Verificar si el email ya existe
       const emailExiste = users.some((u) => u.email === data.email);
-        
+
       if (emailExiste) {
         alert("El correo ya está registrado");
         return;
@@ -94,7 +94,7 @@ const Register = () => {
                     Registrarse
                 </Button>
                 <Button
-                  variant="warning"
+                  variant="secondary"
                   className="m-3"
                   as={NavLink}
                   to="/login"
